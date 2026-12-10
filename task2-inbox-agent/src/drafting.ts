@@ -15,6 +15,13 @@ const claudeResponseSchema = z.object({
   }).passthrough()),
 }).passthrough();
 
+const claudeErrorSchema = z.object({
+  error: z.object({
+    type: z.string().optional(),
+    message: z.string().optional(),
+  }).passthrough(),
+}).passthrough();
+
 export type Task1Knowledge = z.infer<typeof task1KnowledgeSchema>;
 export type DraftFetcher = (input: string, init?: RequestInit) => Promise<Response>;
 
@@ -122,6 +129,21 @@ export async function generateDraftContent(
   }
 
   if (!response.ok) {
+    let errorDetails: { type?: string; message?: string } | undefined;
+    try {
+      const payload: unknown = await response.json();
+      const parsedError = claudeErrorSchema.safeParse(payload);
+      if (parsedError.success) errorDetails = parsedError.data.error;
+    } catch {
+      // Keep the public failure response stable when the provider body is not JSON.
+    }
+    if (errorDetails) {
+      console.error("Claude API request failed", {
+        status: response.status,
+        type: errorDetails.type,
+        message: errorDetails.message?.replace(/\s+/g, " ").slice(0, 300),
+      });
+    }
     throw new DraftServiceError(`Claude API returned HTTP ${response.status}.`, 502);
   }
 

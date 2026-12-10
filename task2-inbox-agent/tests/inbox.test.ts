@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { emailFixtures } from "../src/data";
 import { parseCorsOrigins } from "../src/cors";
 import {
@@ -189,5 +189,42 @@ describe("Claude-backed draft generation", () => {
         throw new Error("Claude should not be called without a key.");
       },
     })).rejects.toBeInstanceOf(DraftServiceError);
+  });
+
+  it("logs Claude provider errors without logging the API key", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      await expect(generateDraftContent(emailFixtures[0], {
+        task1BaseUrl: "https://task1.example.com",
+        anthropicApiKey: "test-api-key",
+        model: "claude-sonnet-5-5",
+        fetcher: async (input) => input.endsWith("/api/v1/query")
+          ? jsonResponse({
+            status: "answered",
+            answer: "Documented evidence.",
+            sources: [],
+            needs_human: false,
+          }, 200)
+          : jsonResponse({
+            type: "error",
+            error: {
+              type: "invalid_request_error",
+              message: "The configured model is not enabled for this account.",
+            },
+          }, 400),
+      })).rejects.toMatchObject({
+        message: "Claude API returned HTTP 400.",
+        status: 502,
+      });
+
+      expect(errorSpy).toHaveBeenCalledWith("Claude API request failed", {
+        status: 400,
+        type: "invalid_request_error",
+        message: "The configured model is not enabled for this account.",
+      });
+      expect(JSON.stringify(errorSpy.mock.calls)).not.toContain("test-api-key");
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 });
