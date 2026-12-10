@@ -37,6 +37,31 @@ def test_answered_search_query():
     assert data["answer"]
 
 
+def test_search_settings_query_prioritizes_matching_article():
+    response = client.post(
+        "/api/v1/query",
+        json={"question": "How do I configure website search settings?"},
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["sources"][0]["title"] == "How to configure website search"
+
+
+def test_article_title_terms_improve_relevance_ranking():
+    question = "How do I configure website search settings?"
+    matching = module.article_score(
+        question,
+        "How to configure website search",
+        "Open Admin > Search Settings and choose the fields customers should search.",
+    )
+    unrelated = module.article_score(
+        question,
+        "How To Import Members Via CSV File",
+        "Importing member data requires clean text in the proper columns.",
+    )
+    assert matching > unrelated
+
+
 def test_logo_question_retrieves_article_not_category_page():
     response = client.post(
         "/api/v1/query",

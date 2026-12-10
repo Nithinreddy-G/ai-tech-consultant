@@ -240,6 +240,10 @@ def token_score(question: str, text: str) -> float:
     return len(question_tokens & text_tokens) / len(question_tokens)
 
 
+def article_score(question: str, title: str, text: str) -> float:
+    return token_score(question, f"{title} {text}")
+
+
 def retrieve(question: str, limit: int = 3) -> list[sqlite3.Row]:
     with connect_db() as db:
         rows = db.execute(
@@ -249,7 +253,10 @@ def retrieve(question: str, limit: int = 3) -> list[sqlite3.Row]:
             WHERE a.active=1 AND lower(a.url) LIKE '%/articles/%'
             """
         ).fetchall()
-    ranked = [(row, token_score(question, row["text"])) for row in rows]
+    ranked = [
+        (row, article_score(question, row["title"], row["text"]))
+        for row in rows
+    ]
     ranked.sort(key=lambda item: item[1], reverse=True)
     return [row for row, score in ranked[:limit] if score >= 0.30]
 
@@ -394,7 +401,7 @@ async def query(req: QueryRequest) -> QueryResponse:
             title=row["title"],
             url=row["url"],
             chunk_id=row["chunk_id"],
-            relevance=round(token_score(req.question, row["text"]), 3),
+            relevance=round(article_score(req.question, row["title"], row["text"]), 3),
         )
         for row in evidence_rows
     ]
