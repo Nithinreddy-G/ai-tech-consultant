@@ -6,8 +6,12 @@ import path from "node:path";
 import { emailFixtures, EmailFixture } from "./data.js";
 
 const app = express();
+const allowedOrigins = (
+  process.env.CORS_ORIGINS || "http://127.0.0.1:8080,http://localhost:8080"
+).split(",").map((origin) => origin.trim()).filter(Boolean);
+
 app.use(cors({
-  origin: ["http://127.0.0.1:8080", "http://localhost:8080"],
+  origin: allowedOrigins,
   credentials: false,
 }));
 app.use(express.json({ limit: "1mb" }));
@@ -264,6 +268,7 @@ app.get("/api/v1/autonomy/status", (_req, res) => {
   res.json({ counters: state.counters, globallyEnabled: process.env.AUTONOMY_ENABLED === "true" });
 });
 
-app.listen(8002, "0.0.0.0", () => {
-  console.log("Task 2 Inbox Agent listening on http://127.0.0.1:8002");
+const port = Number(process.env.PORT || 8002);
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Task 2 Inbox Agent listening on port ${port}`);
 });

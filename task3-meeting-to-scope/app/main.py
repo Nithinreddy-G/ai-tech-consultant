@@ -18,6 +18,14 @@ DB_PATH = ROOT / "task3_scope.db"
 TASK1_BASE_URL = os.getenv("TASK1_BASE_URL", "http://127.0.0.1:8001")
 TRANSCRIPT_DIR = Path(__file__).resolve().parents[1] / "transcripts"
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://127.0.0.1:8080,http://localhost:8080",
+    ).split(",")
+    if origin.strip()
+]
 
 
 def connect_db() -> sqlite3.Connection:
@@ -111,7 +119,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:8080", "http://localhost:8080"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
     allow_credentials=False,

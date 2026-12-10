@@ -29,6 +29,14 @@ ANTHROPIC_MODEL = os.getenv(
     "ANTHROPIC_PRIMARY_MODEL",
     "claude-sonnet-4-20250514",
 )
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://127.0.0.1:8080,http://localhost:8080",
+    ).split(",")
+    if origin.strip()
+]
 
 
 def connect_db() -> sqlite3.Connection:
@@ -176,7 +184,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:8080", "http://localhost:8080"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],

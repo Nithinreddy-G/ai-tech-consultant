@@ -86,11 +86,13 @@
       </div>
     </section>
   </main>
+  <script src="/config.js"></script>
   <script>
     const API_HOST = window.location.hostname || "127.0.0.1";
-    const TASK1 = `http://${API_HOST}:8001`;
-    const TASK2 = `http://${API_HOST}:8002`;
-    const TASK3 = `http://${API_HOST}:8003`;
+    const apiConfig = window.AI_TECH_CONSULTANT_CONFIG || {};
+    const TASK1 = apiConfig.task1 || `http://${API_HOST}:8001`;
+    const TASK2 = apiConfig.task2 || `http://${API_HOST}:8002`;
+    const TASK3 = apiConfig.task3 || `http://${API_HOST}:8003`;
     let currentDraftId = null;
     let currentScopeVersionId = null;
     let currentMeetingId = "meeting-a";

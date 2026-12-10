@@ -21,6 +21,12 @@ Open:
 
 Set `ANTHROPIC_API_KEY` for Claude. Without a key, the system uses clearly marked local evidence and fallback behavior.
 
+## Render deployment
+
+Deploy Task 1 and Task 3 as Python web services (`pip install .`, then Uvicorn on `$PORT`), Task 2 as a Node web service (`npm ci --include=dev`, then `npx tsx task2-inbox-agent/src/server.ts`), and the dashboard as a static site published from `apps/web`. Set `TASK1_BASE_URL` on Tasks 2 and 3, `CORS_ORIGINS` on all APIs, and `TASK1_API_URL`, `TASK2_API_URL`, and `TASK3_API_URL` on the static site; use `node scripts/build_render_web.js` as its build command.
+
+The free Render plan spins services down when idle and uses ephemeral filesystems. SQLite databases and Task 2 JSON state are therefore reset after a spin-down or redeploy. Claude remains disabled until `ANTHROPIC_API_KEY` is added through Render's secret environment-variable settings.
+
 ## Test
 
 ```powershell

@@ -1,0 +1,74 @@
+services:
+  - type: web
+    name: ai-tech-consultant-task1
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install .
+    startCommand: uvicorn task1-knowledge-brain.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ANTHROPIC_PRIMARY_MODEL
+        value: claude-sonnet-4-20250514
+
+  - type: web
+    name: ai-tech-consultant-task2
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --include=dev
+    startCommand: npx tsx task2-inbox-agent/src/server.ts
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: TASK1_BASE_URL
+        fromService:
+          type: web
+          name: ai-tech-consultant-task1
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: ai-tech-consultant-task3
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install .
+    startCommand: uvicorn task3-meeting-to-scope.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: TASK1_BASE_URL
+        fromService:
+          type: web
+          name: ai-tech-consultant-task1
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: ai-tech-consultant-web
+    runtime: static
+    buildCommand: node scripts/build_render_web.js
+    staticPublishPath: apps/web
+    envVars:
+      - key: TASK1_API_URL
+        fromService:
+          type: web
+          name: ai-tech-consultant-task1
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: TASK2_API_URL
+        fromService:
+          type: web
+          name: ai-tech-consultant-task2
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: TASK3_API_URL
+        fromService:
+          type: web
+          name: ai-tech-consultant-task3
+          envVarKey: RENDER_EXTERNAL_URL
