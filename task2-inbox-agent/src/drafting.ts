@@ -144,6 +144,12 @@ export async function generateDraftContent(
         message: errorDetails.message?.replace(/\s+/g, " ").slice(0, 300),
       });
     }
+    if (errorDetails?.message?.toLowerCase().includes("credit balance is too low")) {
+      throw new DraftServiceError(
+        "Claude API credits are insufficient. Add API credits in Anthropic Console under Plans & Billing, then try again.",
+        503,
+      );
+    }
     throw new DraftServiceError(`Claude API returned HTTP ${response.status}.`, 502);
   }
 

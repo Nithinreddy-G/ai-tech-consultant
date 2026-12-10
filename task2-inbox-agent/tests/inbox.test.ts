@@ -191,7 +191,7 @@ describe("Claude-backed draft generation", () => {
     })).rejects.toBeInstanceOf(DraftServiceError);
   });
 
-  it("logs Claude provider errors without logging the API key", async () => {
+  it("explains insufficient Claude credits and logs provider details without the API key", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
     try {
       await expect(generateDraftContent(emailFixtures[0], {
@@ -209,18 +209,18 @@ describe("Claude-backed draft generation", () => {
             type: "error",
             error: {
               type: "invalid_request_error",
-              message: "The configured model is not enabled for this account.",
+              message: "Your credit balance is too low to access the Anthropic API.",
             },
           }, 400),
       })).rejects.toMatchObject({
-        message: "Claude API returned HTTP 400.",
-        status: 502,
+        message: "Claude API credits are insufficient. Add API credits in Anthropic Console under Plans & Billing, then try again.",
+        status: 503,
       });
 
       expect(errorSpy).toHaveBeenCalledWith("Claude API request failed", {
         status: 400,
         type: "invalid_request_error",
-        message: "The configured model is not enabled for this account.",
+        message: "Your credit balance is too low to access the Anthropic API.",
       });
       expect(JSON.stringify(errorSpy.mock.calls)).not.toContain("test-api-key");
     } finally {
