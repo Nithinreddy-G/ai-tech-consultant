@@ -73,7 +73,10 @@ export async function generateDraftContent(
 ): Promise<{ knowledge: Task1Knowledge; suggestedReply: string; model: string }> {
   const apiKey = options.anthropicApiKey?.trim();
   if (!apiKey) {
-    throw new DraftServiceError("Claude is not configured for Task 2.", 503);
+    throw new DraftServiceError(
+      "Claude is not configured for Task 2. Add ANTHROPIC_API_KEY in the Render service environment.",
+      503,
+    );
   }
 
   const fetcher = options.fetcher ?? fetch;
