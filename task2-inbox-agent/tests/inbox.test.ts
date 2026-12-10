@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { emailFixtures } from "../src/data";
+import { parseCorsOrigins } from "../src/cors";
 
 describe("Inbox fixture dataset", () => {
   it("contains at least 50 realistic emails", () => {
@@ -24,5 +25,18 @@ describe("Inbox fixture dataset", () => {
     const complaints = emailFixtures.filter((email) => email.category === "complaint");
     expect(financial.every((email) => email.risk === "high")).toBe(true);
     expect(complaints.every((email) => email.risk === "high")).toBe(true);
+  });
+});
+
+describe("CORS origins", () => {
+  it("treats a configured asterisk as a wildcard origin", () => {
+    expect(parseCorsOrigins("*")).toBe("*");
+  });
+
+  it("preserves a specific origin allowlist", () => {
+    expect(parseCorsOrigins("https://example.com, https://demo.example.com")).toEqual([
+      "https://example.com",
+      "https://demo.example.com",
+    ]);
   });
 });

@@ -4,14 +4,15 @@ import { z } from "zod";
 import fs from "node:fs";
 import path from "node:path";
 import { emailFixtures, EmailFixture } from "./data.js";
+import { parseCorsOrigins } from "./cors.js";
 
 const app = express();
-const allowedOrigins = (
+const corsOrigins = parseCorsOrigins(
   process.env.CORS_ORIGINS || "http://127.0.0.1:8080,http://localhost:8080"
-).split(",").map((origin) => origin.trim()).filter(Boolean);
+);
 
 app.use(cors({
-  origin: allowedOrigins,
+  origin: corsOrigins,
   credentials: false,
 }));
 app.use(express.json({ limit: "1mb" }));
