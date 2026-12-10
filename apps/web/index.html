@@ -54,13 +54,13 @@
           <h2>Email Queue</h2>
           <select id="emailSelect"></select>
           <pre id="emailBody"></pre>
-          <button class="action" id="makeDraft">Generate Draft</button>
+          <button class="action" id="makeDraft" disabled>Generate Draft</button>
         </div>
         <div class="card">
           <h2>Review Draft</h2>
-          <pre id="draftOutput">Select an email and generate a draft.</pre>
-          <button class="action" id="approveDraft">Approve / Send</button>
-          <button class="action secondary" id="escalateDraft">Escalate</button>
+          <pre id="draftOutput" aria-live="polite">Select an email and generate a draft.</pre>
+          <button class="action" id="approveDraft" disabled>Approve / Send</button>
+          <button class="action secondary" id="escalateDraft" disabled>Escalate</button>
         </div>
       </div>
     </section>
@@ -91,9 +91,7 @@
     const API_HOST = window.location.hostname || "127.0.0.1";
     const apiConfig = window.AI_TECH_CONSULTANT_CONFIG || {};
     const TASK1 = apiConfig.task1 || `http://${API_HOST}:8001`;
-    const TASK2 = apiConfig.task2 || `http://${API_HOST}:8002`;
     const TASK3 = apiConfig.task3 || `http://${API_HOST}:8003`;
-    let currentDraftId = null;
     let currentScopeVersionId = null;
     let currentMeetingId = "meeting-a";
 
@@ -175,52 +173,6 @@
       } catch (error) { document.getElementById("knowledgeOutput").textContent = error.message; }
     });
 
-    async function loadEmails() {
-      try {
-        const data = await safeJson(`${TASK2}/api/v1/emails`);
-        const select = document.getElementById("emailSelect");
-        select.innerHTML = data.emails.map(email => `<option value="${email.id}">${email.category}: ${email.subject}</option>`).join("");
-        select.onchange = () => {
-          const email = data.emails.find(item => item.id === select.value);
-          document.getElementById("emailBody").textContent = `${email.subject}\n\n${email.body}`;
-        };
-        select.onchange();
-      } catch (error) {
-        document.getElementById("emailBody").textContent = `Inbox unavailable: ${error.message}`;
-      }
-    }
-    loadEmails();
-
-    document.getElementById("makeDraft").onclick = event => withButton(event.currentTarget, "Drafting...", async () => {
-      const emailId = document.getElementById("emailSelect").value;
-      try {
-        const data = await safeJson(`${TASK2}/api/v1/emails/${encodeURIComponent(emailId)}/draft`, {method:"POST"});
-        currentDraftId = data.draft.id;
-        document.getElementById("draftOutput").textContent = JSON.stringify(data, null, 2);
-      } catch (error) { document.getElementById("draftOutput").textContent = error.message; }
-    });
-
-    async function reviewDraft(action, button) {
-      if (!currentDraftId) return;
-      return withButton(button, action === "approve" ? "Sending..." : "Escalating...", async () => {
-        const output = document.getElementById("draftOutput");
-        try {
-          const draft = JSON.parse(output.textContent).draft;
-          const data = await safeJson(`${TASK2}/api/v1/drafts/${currentDraftId}/review`, {
-            method:"POST", headers:{ "content-type":"application/json" },
-            body:JSON.stringify({
-              action, finalReply:draft.suggestedReply, editedReply:"",
-              reason:action === "escalate" ? "Needs human expert" : "", reviewer:"Demo Reviewer",
-              idempotencyKey:`demo-${currentDraftId}-${action}`
-            })
-          });
-          output.textContent = JSON.stringify(data, null, 2);
-        } catch (error) { output.textContent = error.message; }
-      });
-    }
-    document.getElementById("approveDraft").onclick = event => reviewDraft("approve", event.currentTarget);
-    document.getElementById("escalateDraft").onclick = event => reviewDraft("escalate", event.currentTarget);
-
     document.getElementById("meetingSelect").onchange = event => currentMeetingId = event.target.value;
 
     document.getElementById("analyzeMeeting").onclick = event => withButton(event.currentTarget, "Analyzing...", async () => {
@@ -264,5 +216,6 @@
       } catch (error) { document.getElementById("scopeOutput").textContent = error.message; }
     });
   </script>
+  <script type="module" src="/inbox.js"></script>
 </body>
 </html>

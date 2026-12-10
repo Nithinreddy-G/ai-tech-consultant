@@ -5,6 +5,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { emailFixtures, EmailFixture } from "./data.js";
 import { parseCorsOrigins } from "./cors.js";
+import {
+  DraftServiceError,
+  generateDraftContent,
+  task1KnowledgeSchema,
+} from "./drafting.js";
 
 const app = express();
 const corsOrigins = parseCorsOrigins(
@@ -18,6 +23,8 @@ app.use(cors({
 app.use(express.json({ limit: "1mb" }));
 
 const TASK1_BASE_URL = process.env.TASK1_BASE_URL || "http://127.0.0.1:8001";
+const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
+const ANTHROPIC_MODEL = process.env.ANTHROPIC_PRIMARY_MODEL || "claude-sonnet-4-20250514";
 const DATA_PATH = path.resolve(process.cwd(), "task2-inbox-agent/data/inbox-state.json");
 
 type FeedbackAction = "approve" | "edit_send" | "reject" | "escalate";
@@ -95,56 +102,29 @@ function classify(email: EmailFixture) {
   return { category, subcategory, urgency, risk };
 }
 
-async function queryKnowledge(question: string) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-  try {
-    const response = await fetch(`${TASK1_BASE_URL}/api/v1/query`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ question }),
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error(`Task 1 returned ${response.status}`);
-    return await response.json();
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-function createDraft(email: EmailFixture, knowledge: any): InboxDraft {
+function createDraft(
+  email: EmailFixture,
+  knowledge: { status: string; answer: string; sources: unknown[]; needs_human: boolean },
+  suggestedReply: string,
+  modelId: string,
+): InboxDraft {
   const classified = classify(email);
-  const hasEvidence = knowledge.status === "answered";
-  const sources = Array.isArray(knowledge.sources) ? knowledge.sources : [];
-  let suggestedReply = "Thank you for your message. ";
-
-  if (!hasEvidence) {
-    suggestedReply += "I do not yet have enough documented information to answer confidently. I have escalated this request for human review.";
-  } else if (classified.category === "refund_cancellation") {
-    suggestedReply += "I understand you are requesting a cancellation or billing adjustment. I can explain the documented cancellation process, but a refund or exception requires a human account review and approval.";
-  } else if (classified.category === "complaint") {
-    suggestedReply += "I am sorry for the disruption. I will document the issue and make sure the appropriate team investigates it. Please do not share passwords or payment details.";
-  } else if (classified.category === "quote_request" || classified.category === "project_request") {
-    suggestedReply += "I have reviewed the relevant product documentation. If this request may use an existing setting, we should confirm that first; custom work will need a scoped estimate.";
-  } else {
-    suggestedReply += `The relevant product guidance is: ${knowledge.answer}`;
-  }
-
   const highRisk = classified.risk === "high";
+  const hasEvidence = knowledge.status === "answered" && knowledge.answer.trim().length > 0;
   return {
     id: cryptoRandomId(),
     emailId: email.id,
     ...classified,
     requestSummary: email.body.slice(0, 220),
     suggestedReply,
-    sources,
-    approvalRequired: highRisk || !hasEvidence,
+    sources: knowledge.sources,
+    approvalRequired: highRisk || !hasEvidence || knowledge.needs_human,
     suggestedNextAction: highRisk
       ? "Human account or policy review"
-      : hasEvidence
+      : hasEvidence && !knowledge.needs_human
         ? "Reply after reviewer check"
         : "Escalate to human expert",
-    modelId: "claude-primary-or-local-fallback",
+    modelId,
     promptVersion: "inbox-draft-v1",
     status: "draft",
   };
@@ -155,7 +135,13 @@ function cryptoRandomId() {
 }
 
 app.get("/api/v1/health", (_req, res) => {
-  res.json({ status: "ok", service: "task2-inbox-agent", language: "typescript", claudeConfigured: Boolean(process.env.ANTHROPIC_API_KEY) });
+  res.json({
+    status: "ok",
+    service: "task2-inbox-agent",
+    language: "typescript",
+    claudeConfigured: Boolean(ANTHROPIC_API_KEY),
+    model: ANTHROPIC_MODEL,
+  });
 });
 
 app.get("/api/v1/emails", (_req, res) => {
@@ -164,6 +150,26 @@ app.get("/api/v1/emails", (_req, res) => {
 
 const draftRequestSchema = z.object({
   emailId: z.string().min(1),
+});
+
+const draftGenerationResponseSchema = z.object({
+  draft: z.object({
+    id: z.string().min(1),
+    emailId: z.string().min(1),
+    category: z.string().min(1),
+    subcategory: z.string().min(1),
+    urgency: z.enum(["low", "normal", "high"]),
+    risk: z.enum(["low", "medium", "high"]),
+    requestSummary: z.string(),
+    suggestedReply: z.string().min(1),
+    sources: z.array(z.unknown()),
+    approvalRequired: z.boolean(),
+    suggestedNextAction: z.string(),
+    modelId: z.string().min(1),
+    promptVersion: z.string().min(1),
+    status: z.literal("draft"),
+  }).passthrough(),
+  knowledge: task1KnowledgeSchema,
 });
 
 app.post("/api/v1/emails/:emailId/draft", async (req, res) => {
@@ -177,21 +183,37 @@ app.post("/api/v1/emails/:emailId/draft", async (req, res) => {
     res.status(404).json({ error: "Email fixture not found" });
     return;
   }
-  let knowledge: any;
+  let generated: Awaited<ReturnType<typeof generateDraftContent>>;
   try {
-    knowledge = await queryKnowledge(`${email.subject}. ${email.body}`);
+    generated = await generateDraftContent(email, {
+      task1BaseUrl: TASK1_BASE_URL,
+      anthropicApiKey: ANTHROPIC_API_KEY,
+      model: ANTHROPIC_MODEL,
+    });
   } catch (error) {
-    knowledge = {
-      status: "insufficient_evidence",
-      answer: "The knowledge service is unavailable.",
-      sources: [],
-      needs_human: true,
-    };
+    const failure = error instanceof DraftServiceError
+      ? error
+      : new DraftServiceError("Draft generation failed.", 500);
+    res.status(failure.status).json({ error: failure.message });
+    return;
   }
-  const draft = createDraft(email, knowledge);
-  state.drafts.push(draft);
+  const draft = createDraft(
+    email,
+    generated.knowledge,
+    generated.suggestedReply,
+    generated.model,
+  );
+  const response = draftGenerationResponseSchema.safeParse({
+    draft,
+    knowledge: generated.knowledge,
+  });
+  if (!response.success) {
+    res.status(500).json({ error: "Generated draft did not match the API response contract." });
+    return;
+  }
+  state.drafts.push(response.data.draft);
   saveState();
-  res.status(201).json({ draft, knowledge });
+  res.status(201).json(response.data);
 });
 
 const reviewSchema = z.object({
@@ -212,6 +234,10 @@ app.post("/api/v1/drafts/:draftId/review", (req, res) => {
   const draft = state.drafts.find((item) => item.id === req.params.draftId);
   if (!draft) {
     res.status(404).json({ error: "Draft not found" });
+    return;
+  }
+  if (draft.status !== "draft" || typeof draft.suggestedReply !== "string" || !draft.suggestedReply.trim()) {
+    res.status(409).json({ error: "Draft is not available for review." });
     return;
   }
 
