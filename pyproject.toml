@@ -12,6 +12,13 @@ dependencies = [
   "pydantic>=2.10",
 ]
 
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
+
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["task1-knowledge-brain/tests", "task3-meeting-to-scope/tests"]
