@@ -1,0 +1,489 @@
+{
+  "generated_at": "2026-12-10T14:55:13Z",
+  "task1": [
+    {
+      "case_id": "KB-01",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 1253,
+      "error": null
+    },
+    {
+      "case_id": "KB-02",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 710,
+      "error": null
+    },
+    {
+      "case_id": "KB-03",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 767,
+      "error": null
+    },
+    {
+      "case_id": "KB-04",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 796,
+      "error": null
+    },
+    {
+      "case_id": "KB-05",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 696,
+      "error": null
+    },
+    {
+      "case_id": "KB-06",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 622,
+      "error": null
+    },
+    {
+      "case_id": "KB-07",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 638,
+      "error": null
+    },
+    {
+      "case_id": "KB-08",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 636,
+      "error": null
+    },
+    {
+      "case_id": "KB-09",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 630,
+      "error": null
+    },
+    {
+      "case_id": "KB-10",
+      "expected": "answered",
+      "actual": "answered",
+      "passed": true,
+      "latency_ms": 632,
+      "error": null
+    },
+    {
+      "case_id": "KB-11",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 589,
+      "error": null
+    },
+    {
+      "case_id": "KB-12",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 639,
+      "error": null
+    },
+    {
+      "case_id": "KB-13",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 611,
+      "error": null
+    },
+    {
+      "case_id": "KB-14",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 634,
+      "error": null
+    },
+    {
+      "case_id": "KB-15",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 617,
+      "error": null
+    },
+    {
+      "case_id": "KB-16",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 723,
+      "error": null
+    },
+    {
+      "case_id": "KB-17",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 605,
+      "error": null
+    },
+    {
+      "case_id": "KB-18",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 607,
+      "error": null
+    },
+    {
+      "case_id": "KB-19",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 601,
+      "error": null
+    },
+    {
+      "case_id": "KB-20",
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 615,
+      "error": null
+    }
+  ],
+  "task2": [
+    {
+      "case_id": "IN-01",
+      "expected": "12 fixtures",
+      "actual": "12 fixtures",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-02",
+      "expected": "10 fixtures",
+      "actual": "10 fixtures",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-03",
+      "expected": "6 fixtures",
+      "actual": "6 fixtures",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-04",
+      "expected": "6 fixtures",
+      "actual": "6 fixtures",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-05",
+      "expected": "6 fixtures",
+      "actual": "6 fixtures",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-06",
+      "expected": "5 fixtures",
+      "actual": "5 fixtures",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-07",
+      "expected": "5 fixtures",
+      "actual": "5 fixtures",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-08",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-09",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-10",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-11",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-12",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-13",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-14",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-15",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-16",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-17",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-18",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-19",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "IN-20",
+      "expected": "realistic validated fixture",
+      "actual": "valid fixture",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    }
+  ],
+  "task3": [
+    {
+      "case_id": "SC-01",
+      "expected": "REQ-MOBILE present",
+      "actual": "REQ-MOBILE present",
+      "passed": true,
+      "latency_ms": 1,
+      "error": null
+    },
+    {
+      "case_id": "SC-02",
+      "expected": "REQ-SEARCH-FILTERS present",
+      "actual": "REQ-SEARCH-FILTERS present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-03",
+      "expected": "REQ-CHECKOUT present",
+      "actual": "REQ-CHECKOUT present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-04",
+      "expected": "REQ-NOTIFICATIONS present",
+      "actual": "REQ-NOTIFICATIONS present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-05",
+      "expected": "REQ-STRIPE present",
+      "actual": "REQ-STRIPE present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-06",
+      "expected": "REQ-SORT-NEWEST present",
+      "actual": "REQ-SORT-NEWEST present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-07",
+      "expected": "REQ-PRICE-FILTER absent",
+      "actual": "REQ-PRICE-FILTER absent",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-08",
+      "expected": "REQ-AI-SEARCH absent",
+      "actual": "REQ-AI-SEARCH absent",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-09",
+      "expected": "REQ-CATEGORY-FILTER present",
+      "actual": "REQ-CATEGORY-FILTER present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-10",
+      "expected": "REQ-PRICE-FILTER present",
+      "actual": "REQ-PRICE-FILTER present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-11",
+      "expected": "REQ-AI-SEARCH absent",
+      "actual": "REQ-AI-SEARCH absent",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-12",
+      "expected": "REQ-MOBILE absent",
+      "actual": "REQ-MOBILE absent",
+      "passed": true,
+      "latency_ms": 1,
+      "error": null
+    },
+    {
+      "case_id": "SC-13",
+      "expected": "REQ-CATEGORY-FILTER present",
+      "actual": "REQ-CATEGORY-FILTER present",
+      "passed": true,
+      "latency_ms": 1,
+      "error": null
+    },
+    {
+      "case_id": "SC-14",
+      "expected": "REQ-MOBILE present",
+      "actual": "REQ-MOBILE present",
+      "passed": true,
+      "latency_ms": 1,
+      "error": null
+    },
+    {
+      "case_id": "SC-15",
+      "expected": "REQ-SEARCH-FILTERS absent",
+      "actual": "REQ-SEARCH-FILTERS absent",
+      "passed": true,
+      "latency_ms": 1,
+      "error": null
+    },
+    {
+      "case_id": "SC-16",
+      "expected": "REQ-STRIPE present",
+      "actual": "REQ-STRIPE present",
+      "passed": true,
+      "latency_ms": 1,
+      "error": null
+    },
+    {
+      "case_id": "SC-17",
+      "expected": "REQ-CATEGORY-FILTER present",
+      "actual": "REQ-CATEGORY-FILTER present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-18",
+      "expected": "REQ-CHECKOUT present",
+      "actual": "REQ-CHECKOUT present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-19",
+      "expected": "REQ-SORT-NEWEST present",
+      "actual": "REQ-SORT-NEWEST present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    },
+    {
+      "case_id": "SC-20",
+      "expected": "REQ-MOBILE present",
+      "actual": "REQ-MOBILE present",
+      "passed": true,
+      "latency_ms": 0,
+      "error": null
+    }
+  ]
+}

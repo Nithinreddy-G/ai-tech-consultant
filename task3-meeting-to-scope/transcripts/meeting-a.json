@@ -1,0 +1,15 @@
+{
+  "id": "meeting-a",
+  "project_id": "website-improvements",
+  "meeting_type": "initial",
+  "meeting_date": "2026-11-25",
+  "consent_recorded": true,
+  "segments": [
+    {"speaker": "Client", "timestamp": "00:00", "text": "Our website search is not good enough. Customers struggle to find products."},
+    {"speaker": "Consultant", "timestamp": "01:10", "text": "Would filters for category and price be useful?"},
+    {"speaker": "Client", "timestamp": "01:25", "text": "Yes, we want category and price filters, plus a better mobile layout."},
+    {"speaker": "Client", "timestamp": "02:05", "text": "Do not promise AI search until we know what the existing system supports."},
+    {"speaker": "Consultant", "timestamp": "02:40", "text": "We will confirm the acceptance criteria and whether existing settings provide the filters."}
+  ]
+}
+

@@ -1,0 +1,26 @@
+{
+  "name": "ai-tech-consultant",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start:all": "powershell -ExecutionPolicy Bypass -File scripts/start.ps1",
+    "start:task2": "tsx watch task2-inbox-agent/src/server.ts",
+    "build:task2": "tsc -p task2-inbox-agent/tsconfig.json",
+    "test": "vitest run --config task2-inbox-agent/vitest.config.ts",
+    "eval": "python scripts/run_evaluations.py"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
+

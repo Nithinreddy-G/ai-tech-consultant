@@ -1,0 +1,16 @@
+{
+  "id": "meeting-c",
+  "project_id": "website-improvements",
+  "meeting_type": "follow_up",
+  "meeting_date": "2026-12-02",
+  "consent_recorded": true,
+  "baseline_meeting_id": "meeting-a",
+  "segments": [
+    {"speaker": "Client", "timestamp": "00:00", "text": "Please remove the price filter. Category filtering is still required."},
+    {"speaker": "Client", "timestamp": "00:35", "text": "Add a sort-by-newest option to search results."},
+    {"speaker": "Client", "timestamp": "01:10", "text": "The mobile layout should improve and must launch before the holiday campaign."},
+    {"speaker": "Consultant", "timestamp": "02:00", "text": "The new sorting and removed price filter will create a revised change report."},
+    {"speaker": "Client", "timestamp": "02:25", "text": "AI search is still not confirmed and should remain outside scope."}
+  ]
+}
+

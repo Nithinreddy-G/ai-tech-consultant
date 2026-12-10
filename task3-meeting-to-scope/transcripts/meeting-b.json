@@ -1,0 +1,16 @@
+{
+  "id": "meeting-b",
+  "project_id": "ecommerce-workflow",
+  "meeting_type": "initial",
+  "meeting_date": "2026-11-27",
+  "consent_recorded": true,
+  "segments": [
+    {"speaker": "Client", "timestamp": "00:00", "text": "We need the checkout to collect billing and delivery addresses clearly."},
+    {"speaker": "Client", "timestamp": "00:45", "text": "Customers should receive an order confirmation by email."},
+    {"speaker": "Consultant", "timestamp": "01:20", "text": "Which payment provider are you using?"},
+    {"speaker": "Client", "timestamp": "01:35", "text": "We want Stripe, but it is not yet configured."},
+    {"speaker": "Client", "timestamp": "02:10", "text": "The launch should be ready in six weeks if we provide credentials."},
+    {"speaker": "Consultant", "timestamp": "02:35", "text": "Payment credentials and Stripe webhook access are external dependencies."}
+  ]
+}
+

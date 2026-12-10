@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+dist/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.egg-info/
+task2-inbox-agent/data/inbox-state.json
+evaluation/reports/*.json
+evaluation/reports/*.csv
+
