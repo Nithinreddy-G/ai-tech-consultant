@@ -26,7 +26,7 @@ function draftResponse() {
       sources: [{ title: "Website logo settings", url: "https://example.com/logo" }],
       approvalRequired: false,
       suggestedNextAction: "Reply after reviewer check",
-      modelId: "claude-sonnet-4-20250514",
+      modelId: "claude-sonnet-5-5",
       promptVersion: "inbox-draft-v1",
       status: "draft",
     },
@@ -168,7 +168,7 @@ describe("Claude-backed draft generation", () => {
     const result = await generateDraftContent(emailFixtures[0], {
       task1BaseUrl: "https://task1.example.com",
       anthropicApiKey: "test-api-key",
-      model: "claude-sonnet-4-20250514",
+      model: "claude-sonnet-5-5",
       fetcher,
     });
 
@@ -184,7 +184,7 @@ describe("Claude-backed draft generation", () => {
     await expect(generateDraftContent(emailFixtures[0], {
       task1BaseUrl: "https://task1.example.com",
       anthropicApiKey: "",
-      model: "claude-sonnet-4-20250514",
+      model: "claude-sonnet-5-5",
       fetcher: async () => {
         throw new Error("Claude should not be called without a key.");
       },

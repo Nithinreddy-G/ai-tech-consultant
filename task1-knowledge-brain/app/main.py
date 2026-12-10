@@ -27,7 +27,7 @@ SITEMAP_URL = os.getenv(
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 ANTHROPIC_MODEL = os.getenv(
     "ANTHROPIC_PRIMARY_MODEL",
-    "claude-sonnet-4-20250514",
+    "claude-sonnet-5-5",
 )
 ALLOWED_ORIGINS = [
     origin.strip()

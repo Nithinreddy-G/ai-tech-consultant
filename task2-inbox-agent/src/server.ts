@@ -24,7 +24,7 @@ app.use(express.json({ limit: "1mb" }));
 
 const TASK1_BASE_URL = process.env.TASK1_BASE_URL || "http://127.0.0.1:8001";
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
-const ANTHROPIC_MODEL = process.env.ANTHROPIC_PRIMARY_MODEL || "claude-sonnet-4-20250514";
+const ANTHROPIC_MODEL = process.env.ANTHROPIC_PRIMARY_MODEL || "claude-sonnet-5-5";
 const DATA_PATH = path.resolve(process.cwd(), "task2-inbox-agent/data/inbox-state.json");
 
 type FeedbackAction = "approve" | "edit_send" | "reject" | "escalate";
